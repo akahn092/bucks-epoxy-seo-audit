@@ -1,0 +1,1733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bucks Epoxy SEO Forensic Audit — Faisal Khan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,900&family=Inter+Tight:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0c0d10;
+    --bg-2: #131418;
+    --bg-3: #1a1c21;
+    --line: #25272e;
+    --line-2: #2f323a;
+    --ink: #f1ede5;
+    --ink-2: #b9b3a6;
+    --ink-3: #7a7569;
+    --orange: #e97524;
+    --orange-soft: #ffb274;
+    --orange-glow: rgba(233,117,36,.18);
+    --red: #e15554;
+    --green: #6ad88c;
+    --amber: #f1b24a;
+    --steel: #5a6a78;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter Tight', system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  body {
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(233,117,36,.07), transparent 45%),
+      radial-gradient(circle at 88% 60%, rgba(233,117,36,.04), transparent 50%);
+  }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+  .serif { font-family: 'Fraunces', serif; }
+
+  /* SCAFFOLD */
+  .shell {
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 56px 40px 80px;
+  }
+  @media (max-width: 720px) { .shell { padding: 32px 18px 60px; } }
+
+  /* HEADER */
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 40px;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .brandmark {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .brand-dot {
+    width: 14px; height: 14px;
+    background: var(--orange);
+    border-radius: 50%;
+    box-shadow: 0 0 24px var(--orange-glow);
+    position: relative;
+  }
+  .brand-dot::after {
+    content: '';
+    position: absolute;
+    inset: -6px;
+    border: 1px solid var(--orange);
+    border-radius: 50%;
+    opacity: .35;
+    animation: pulse 2.4s infinite ease-out;
+  }
+  @keyframes pulse {
+    0% { transform: scale(.9); opacity: .5; }
+    100% { transform: scale(1.6); opacity: 0; }
+  }
+  .brand-text { font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); }
+  .brand-text b { color: var(--ink); font-weight: 600; }
+  .meta { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .12em; color: var(--ink-3); text-transform: uppercase; text-align: right; }
+  .meta span { color: var(--orange); }
+
+  /* HERO */
+  .hero {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 48px;
+    align-items: end;
+    padding: 24px 0 56px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 56px;
+  }
+  @media (max-width: 900px) { .hero { grid-template-columns: 1fr; gap: 32px; } }
+  .filenum {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: .18em;
+    color: var(--orange);
+    text-transform: uppercase;
+    margin-bottom: 18px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .filenum::after { content: ''; height: 1px; flex: 1; background: linear-gradient(to right, var(--orange), transparent); max-width: 90px; }
+  h1.headline {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: clamp(38px, 5.6vw, 76px);
+    line-height: .96;
+    letter-spacing: -.02em;
+    margin-bottom: 24px;
+  }
+  h1.headline em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--orange);
+    font-feature-settings: 'ss01';
+  }
+  .lede { font-size: 17px; color: var(--ink-2); max-width: 600px; line-height: 1.6; }
+  .lede strong { color: var(--ink); font-weight: 500; }
+
+  .hero-aside {
+    border-left: 1px solid var(--line);
+    padding-left: 32px;
+  }
+  .hero-aside h4 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-bottom: 16px;
+  }
+  .hero-aside p { font-size: 14px; color: var(--ink-2); margin-bottom: 14px; }
+  .hero-aside .by { font-family: 'Fraunces', serif; font-size: 22px; font-style: italic; color: var(--ink); }
+  .hero-aside .role { font-size: 12px; color: var(--ink-3); margin-top: 4px; font-family: 'JetBrains Mono', monospace; letter-spacing: .08em; }
+
+  /* TAB NAV */
+  .tabnav {
+    display: flex;
+    gap: 0;
+    margin-bottom: 48px;
+    border-bottom: 1px solid var(--line);
+    overflow-x: auto;
+    scrollbar-width: none;
+    position: sticky;
+    top: 0;
+    background: rgba(12,13,16,.92);
+    backdrop-filter: blur(20px);
+    z-index: 50;
+    margin-left: -40px;
+    margin-right: -40px;
+    padding: 0 40px;
+  }
+  .tabnav::-webkit-scrollbar { display: none; }
+  @media (max-width: 720px) { .tabnav { margin-left: -18px; margin-right: -18px; padding: 0 18px; } }
+  .tab {
+    padding: 18px 24px 16px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all .2s ease;
+    white-space: nowrap;
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+  }
+  .tab:hover { color: var(--ink); }
+  .tab.active {
+    color: var(--orange);
+    border-bottom-color: var(--orange);
+  }
+  .tab .num { color: var(--ink-3); margin-right: 8px; font-weight: 600; }
+  .tab.active .num { color: var(--orange); }
+
+  .panel { display: none; animation: fadein .35s ease; }
+  .panel.active { display: block; }
+  @keyframes fadein {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SECTION HEADERS */
+  .section-head {
+    margin-bottom: 32px;
+  }
+  .section-head .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: .2em;
+    color: var(--orange);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .section-head h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: clamp(28px, 3.6vw, 44px);
+    line-height: 1.05;
+    letter-spacing: -.015em;
+    max-width: 800px;
+  }
+  .section-head .sub {
+    color: var(--ink-2);
+    font-size: 16px;
+    max-width: 720px;
+    margin-top: 14px;
+    line-height: 1.6;
+  }
+
+  /* STAT GRID */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    margin-bottom: 48px;
+  }
+  @media (max-width: 900px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+  .stat {
+    background: var(--bg-2);
+    padding: 28px 24px;
+    position: relative;
+    transition: background .25s ease;
+  }
+  .stat:hover { background: var(--bg-3); }
+  .stat .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-bottom: 14px;
+  }
+  .stat .value {
+    font-family: 'Fraunces', serif;
+    font-size: 56px;
+    line-height: 1;
+    font-weight: 400;
+    letter-spacing: -.02em;
+  }
+  .stat .value.bad { color: var(--red); }
+  .stat .value.warn { color: var(--amber); }
+  .stat .value.ok { color: var(--green); }
+  .stat .ctx {
+    font-size: 12px;
+    color: var(--ink-3);
+    margin-top: 10px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .stat::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 2px; height: 24px;
+    background: var(--orange);
+    opacity: 0;
+    transition: opacity .25s ease;
+  }
+  .stat:hover::before { opacity: 1; }
+
+  /* VERDICT BLOCK */
+  .verdict {
+    background: linear-gradient(135deg, var(--bg-2), var(--bg-3));
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--orange);
+    padding: 36px 40px;
+    margin-bottom: 56px;
+    position: relative;
+    overflow: hidden;
+  }
+  .verdict::before {
+    content: '01';
+    position: absolute;
+    top: 18px; right: 28px;
+    font-family: 'Fraunces', serif;
+    font-size: 120px;
+    color: var(--orange);
+    opacity: .06;
+    font-weight: 900;
+    line-height: 1;
+  }
+  .verdict h3 {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 26px;
+    margin-bottom: 16px;
+    font-weight: 500;
+  }
+  .verdict p {
+    font-size: 16px;
+    color: var(--ink-2);
+    line-height: 1.65;
+    max-width: 800px;
+  }
+  .verdict p + p { margin-top: 14px; }
+  .verdict strong { color: var(--ink); font-weight: 600; }
+  .verdict .tag {
+    display: inline-block;
+    padding: 4px 10px;
+    background: rgba(233,117,36,.12);
+    color: var(--orange);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    margin-right: 8px;
+  }
+
+  /* FINDINGS */
+  .findings {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    margin-bottom: 56px;
+  }
+  @media (max-width: 900px) { .findings { grid-template-columns: 1fr; } }
+  .finding {
+    background: var(--bg-2);
+    padding: 32px 28px;
+    cursor: pointer;
+    transition: background .25s ease;
+  }
+  .finding:hover { background: var(--bg-3); }
+  .finding-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  .finding-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: .14em;
+    color: var(--ink-3);
+  }
+  .severity {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    padding: 3px 8px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    border-radius: 2px;
+  }
+  .severity.critical { background: rgba(225,85,84,.15); color: var(--red); }
+  .severity.high { background: rgba(241,178,74,.15); color: var(--amber); }
+  .severity.medium { background: rgba(90,106,120,.2); color: var(--ink-2); }
+  .finding h4 {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.2;
+    margin-bottom: 14px;
+  }
+  .finding p {
+    font-size: 14.5px;
+    color: var(--ink-2);
+    line-height: 1.6;
+  }
+  .finding .arrow {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--orange);
+    margin-right: 8px;
+  }
+  .finding ul { list-style: none; padding: 0; margin-top: 12px; }
+  .finding ul li {
+    font-size: 13.5px;
+    color: var(--ink-2);
+    padding: 6px 0;
+    border-bottom: 1px dashed var(--line);
+    display: flex; gap: 10px;
+  }
+  .finding ul li:last-child { border-bottom: none; }
+  .finding ul li::before { content: '→'; color: var(--orange); }
+
+  /* KEYWORD INTERACTIVE */
+  .kw-controls {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+    align-items: center;
+  }
+  .kw-controls .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: .16em;
+    color: var(--ink-3);
+    text-transform: uppercase;
+    margin-right: 4px;
+  }
+  .chip {
+    padding: 8px 14px;
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    color: var(--ink-2);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: .08em;
+    cursor: pointer;
+    transition: all .2s ease;
+    text-transform: uppercase;
+  }
+  .chip:hover { color: var(--ink); border-color: var(--line-2); }
+  .chip.active {
+    background: var(--orange);
+    border-color: var(--orange);
+    color: #0c0d10;
+    font-weight: 600;
+  }
+  .kw-table-wrap {
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    overflow: hidden;
+  }
+  .kw-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .kw-table thead th {
+    background: var(--bg-3);
+    text-align: left;
+    padding: 14px 20px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: .16em;
+    color: var(--ink-3);
+    text-transform: uppercase;
+    font-weight: 500;
+    border-bottom: 1px solid var(--line);
+    cursor: pointer;
+    user-select: none;
+  }
+  .kw-table thead th:hover { color: var(--orange); }
+  .kw-table thead th .sortarr { color: var(--ink-3); margin-left: 6px; font-size: 9px; }
+  .kw-table thead th.sorted .sortarr { color: var(--orange); }
+  .kw-table tbody tr { border-bottom: 1px solid var(--line); transition: background .15s ease; }
+  .kw-table tbody tr:hover { background: var(--bg-3); }
+  .kw-table tbody tr:last-child { border-bottom: none; }
+  .kw-table td {
+    padding: 14px 20px;
+    font-size: 13.5px;
+    color: var(--ink);
+  }
+  .kw-table td.mono { font-family: 'JetBrains Mono', monospace; }
+  .kw-table td.kw { color: var(--ink); font-weight: 500; }
+  .kw-table td.dim { color: var(--ink-3); }
+  .intent-pill {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    padding: 2px 8px;
+    letter-spacing: .1em;
+    border-radius: 2px;
+  }
+  .intent-I { background: rgba(106,216,140,.12); color: var(--green); }
+  .intent-C { background: rgba(241,178,74,.15); color: var(--amber); }
+  .intent-T { background: rgba(233,117,36,.18); color: var(--orange); }
+  .intent-N { background: rgba(90,106,120,.2); color: var(--ink-2); }
+  .kd-bar {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .kd-bar .b {
+    width: 60px;
+    height: 5px;
+    background: var(--bg-3);
+    border-radius: 1px;
+    overflow: hidden;
+  }
+  .kd-bar .f { height: 100%; background: var(--orange); }
+  .kd-bar.easy .f { background: var(--green); }
+  .kd-bar.med .f { background: var(--amber); }
+  .kd-bar.hard .f { background: var(--red); }
+  .vol-cell .num { font-family: 'Fraunces', serif; font-size: 17px; }
+
+  .kw-summary {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    margin-bottom: 24px;
+  }
+  @media (max-width:720px) { .kw-summary { grid-template-columns: repeat(2,1fr); } }
+  .kw-summary > div {
+    background: var(--bg-2);
+    padding: 18px 20px;
+  }
+  .kw-summary .l {
+    font-family:'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: .14em;
+    color: var(--ink-3);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .kw-summary .v {
+    font-family: 'Fraunces', serif;
+    font-size: 32px;
+    font-weight: 500;
+    color: var(--orange);
+  }
+  .kw-summary .v small { font-size: 13px; color: var(--ink-3); font-family: 'JetBrains Mono', monospace; letter-spacing: 0; margin-left: 4px; }
+
+  /* LOCATION GRID */
+  .loc-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    margin-bottom: 32px;
+  }
+  @media (max-width: 900px) { .loc-grid { grid-template-columns: repeat(2,1fr); } }
+  @media (max-width: 540px) { .loc-grid { grid-template-columns: 1fr; } }
+  .loc {
+    background: var(--bg-2);
+    padding: 22px 22px 26px;
+    transition: background .2s ease;
+    cursor: default;
+    position: relative;
+  }
+  .loc:hover { background: var(--bg-3); }
+  .loc .pin {
+    width: 8px; height: 8px;
+    background: var(--orange);
+    border-radius: 50%;
+    box-shadow: 0 0 12px var(--orange-glow);
+    margin-bottom: 14px;
+  }
+  .loc h5 {
+    font-family: 'Fraunces', serif;
+    font-size: 24px;
+    font-weight: 500;
+    letter-spacing: -.01em;
+    margin-bottom: 6px;
+  }
+  .loc .state {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-3);
+    letter-spacing: .12em;
+    margin-bottom: 18px;
+  }
+  .loc .slug {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--orange);
+    word-break: break-all;
+    padding: 8px 10px;
+    background: var(--bg);
+    border: 1px dashed var(--line-2);
+  }
+  .loc .gbp {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--ink-3);
+    letter-spacing: .1em;
+    margin-top: 10px;
+    text-transform: uppercase;
+  }
+  .loc .gbp::before { content: '○ '; color: var(--red); }
+
+  /* PROCESS / STRATEGY */
+  .process {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    margin-bottom: 32px;
+  }
+  @media (max-width:900px) { .process { grid-template-columns: repeat(2,1fr); } }
+  @media (max-width:540px) { .process { grid-template-columns: 1fr; } }
+  .phase {
+    background: var(--bg-2);
+    padding: 28px 24px 32px;
+    position: relative;
+  }
+  .phase .pnum {
+    font-family: 'Fraunces', serif;
+    font-size: 64px;
+    color: var(--orange);
+    line-height: 1;
+    font-weight: 400;
+    opacity: .35;
+    margin-bottom: 8px;
+  }
+  .phase .pname {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: .18em;
+    color: var(--orange);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .phase h4 {
+    font-family: 'Fraunces', serif;
+    font-size: 20px;
+    line-height: 1.2;
+    font-weight: 500;
+    margin-bottom: 14px;
+  }
+  .phase ul { list-style: none; padding: 0; }
+  .phase ul li {
+    font-size: 13px;
+    color: var(--ink-2);
+    padding: 5px 0;
+    display: flex;
+    gap: 8px;
+  }
+  .phase ul li::before { content: '→'; color: var(--orange); flex-shrink: 0; }
+
+  /* COMPETITORS */
+  .comp-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    margin-bottom: 32px;
+  }
+  @media (max-width:900px) { .comp-grid { grid-template-columns: 1fr; } }
+  .comp {
+    background: var(--bg-2);
+    padding: 24px 24px 28px;
+  }
+  .comp h5 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: .18em;
+    color: var(--ink-3);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .comp h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 26px;
+    font-weight: 500;
+    margin-bottom: 14px;
+  }
+  .comp p { font-size: 14px; color: var(--ink-2); line-height: 1.6; margin-bottom: 12px; }
+  .comp p:last-child { margin-bottom: 0; }
+  .comp strong { color: var(--ink); }
+
+  /* PROOF */
+  .proof-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+  @media (max-width:900px) { .proof-grid { grid-template-columns: 1fr; } }
+  .proof-card {
+    background: var(--bg-2);
+    padding: 28px 24px;
+  }
+  .proof-card h6 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: .18em;
+    color: var(--orange);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .proof-card h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 500;
+    margin-bottom: 10px;
+    line-height: 1.2;
+  }
+  .proof-card .num {
+    font-family: 'Fraunces', serif;
+    font-size: 44px;
+    color: var(--orange);
+    line-height: 1;
+    font-weight: 400;
+    margin-bottom: 8px;
+  }
+  .proof-card p { font-size: 13.5px; color: var(--ink-2); margin-bottom: 12px; line-height: 1.55; }
+  .proof-card .link {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--orange);
+    word-break: break-all;
+    border-top: 1px solid var(--line);
+    padding-top: 10px;
+    margin-top: 10px;
+    display: block;
+  }
+  .proof-card .link:hover { color: var(--orange-soft); }
+
+  /* AGENCIES-DO-WRONG */
+  .wrong {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    margin-bottom: 32px;
+  }
+  @media (max-width:900px) { .wrong { grid-template-columns: 1fr; } }
+  .wrong-card {
+    background: var(--bg-2);
+    padding: 26px 22px;
+  }
+  .wrong-card .x {
+    font-family: 'Fraunces', serif;
+    font-size: 36px;
+    color: var(--red);
+    line-height: 1;
+    font-style: italic;
+    margin-bottom: 14px;
+  }
+  .wrong-card h4 {
+    font-family: 'Fraunces', serif;
+    font-size: 19px;
+    line-height: 1.25;
+    margin-bottom: 10px;
+    font-weight: 500;
+  }
+  .wrong-card p { font-size: 13.5px; color: var(--ink-2); line-height: 1.6; }
+
+  /* TOOLS LIST */
+  .tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 32px;
+  }
+  .tool {
+    padding: 10px 16px;
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--ink);
+    letter-spacing: .04em;
+  }
+
+  /* HONEST FLAG */
+  .honest {
+    border: 1px dashed var(--amber);
+    background: rgba(241,178,74,.04);
+    padding: 26px 28px;
+    margin-bottom: 56px;
+  }
+  .honest .l {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: .2em;
+    color: var(--amber);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .honest h4 { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 500; margin-bottom: 10px; }
+  .honest p { font-size: 14.5px; color: var(--ink-2); line-height: 1.6; }
+
+  /* FOOTER */
+  .footer {
+    margin-top: 80px;
+    padding-top: 36px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+  .footer .sig {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 32px;
+    font-weight: 400;
+  }
+  .footer .role {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: .14em;
+    color: var(--ink-3);
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+  .footer .cta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--orange);
+    padding: 14px 22px;
+    border: 1px solid var(--orange);
+    cursor: pointer;
+    background: none;
+    transition: all .2s ease;
+  }
+  .footer .cta:hover { background: var(--orange); color: var(--bg); }
+
+  /* SCROLL ANIM */
+  .reveal { opacity: 0; transform: translateY(20px); transition: all .6s cubic-bezier(.2,.7,.3,1); }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+
+</style>
+</head>
+<body>
+
+<div class="shell">
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <div class="brandmark">
+      <div class="brand-dot"></div>
+      <div class="brand-text"><b>SEO FORENSIC AUDIT</b> &nbsp;/&nbsp; bucksepoxy.com</div>
+    </div>
+    <div class="meta">PREPARED FOR THE BUCKS EPOXY TEAM &nbsp;·&nbsp; <span>FAISAL KHAN</span></div>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <div class="filenum">FILE Nº 001 / PHASE 1 PREVIEW</div>
+      <h1 class="headline">A site that <em>almost</em><br>doesn't exist in search.</h1>
+      <p class="lede">
+        <strong>Authority Score 0. Twelve backlinks. Zero organic keywords. Zero traffic. No GBP. Zero AI citations across Google AI Overviews, ChatGPT, Gemini, Perplexity, and Copilot.</strong> This is not a tweak job. This is a rebuild, and the upside is that almost every fix below moves the needle because there is no baseline to defend.
+      </p>
+    </div>
+    <aside class="hero-aside">
+      <h4>AUDITOR</h4>
+      <p class="by">Faisal Khan</p>
+      <p class="role">SEO · AEO · GEO · LOCAL</p>
+      <p style="margin-top:18px;">Multi-location healthcare and SaaS, currently consulting on AEO for <strong style="color:var(--ink)">Intuit Tax Pro</strong>. The audit you are about to read follows the same diagnostic stack used at enterprise scale.</p>
+    </aside>
+  </section>
+
+  <!-- TAB NAV -->
+  <div class="tabnav" role="tablist">
+    <button class="tab active" data-tab="diagnosis"><span class="num">01</span>Diagnosis</button>
+    <button class="tab" data-tab="findings"><span class="num">02</span>Findings</button>
+    <button class="tab" data-tab="keywords"><span class="num">03</span>Keyword Map</button>
+    <button class="tab" data-tab="locations"><span class="num">04</span>Location Strategy</button>
+    <button class="tab" data-tab="competitors"><span class="num">05</span>Competitors</button>
+    <button class="tab" data-tab="strategy"><span class="num">06</span>Execution Plan</button>
+    <button class="tab" data-tab="wrong"><span class="num">07</span>Where Agencies Fail</button>
+    <button class="tab" data-tab="proof"><span class="num">08</span>Proof of Work</button>
+  </div>
+
+  <!-- =============== PANEL 1: DIAGNOSIS =============== -->
+  <section class="panel active" id="diagnosis">
+
+    <div class="section-head reveal">
+      <div class="label">01 / Diagnosis</div>
+      <h2>The honest numbers, without the spin most agencies put on them.</h2>
+      <p class="sub">Pulled live from Ahrefs and Search Console at the time of this audit. Every figure below is verifiable. Nothing is rounded up to look kinder.</p>
+    </div>
+
+    <div class="stats reveal">
+      <div class="stat">
+        <div class="label">Authority Score</div>
+        <div class="value bad">0</div>
+        <div class="ctx">DR 0 · UR 0</div>
+      </div>
+      <div class="stat">
+        <div class="label">Total Backlinks</div>
+        <div class="value warn">12</div>
+        <div class="ctx">11 ref. domains</div>
+      </div>
+      <div class="stat">
+        <div class="label">Organic Keywords</div>
+        <div class="value bad">0</div>
+        <div class="ctx">Site is invisible</div>
+      </div>
+      <div class="stat">
+        <div class="label">Organic Traffic</div>
+        <div class="value bad">0</div>
+        <div class="ctx">/month</div>
+      </div>
+      <div class="stat">
+        <div class="label">AI Overview Citations</div>
+        <div class="value bad">0</div>
+        <div class="ctx">Google AIO</div>
+      </div>
+      <div class="stat">
+        <div class="label">ChatGPT Mentions</div>
+        <div class="value bad">0</div>
+        <div class="ctx">Plus Gemini · Perplexity · Copilot all 0</div>
+      </div>
+      <div class="stat">
+        <div class="label">Google Business Profile</div>
+        <div class="value bad">—</div>
+        <div class="ctx">No profile claimed</div>
+      </div>
+      <div class="stat">
+        <div class="label">Google Ads Running</div>
+        <div class="value warn">0</div>
+        <div class="ctx">No paid layer</div>
+      </div>
+    </div>
+
+    <div class="verdict reveal">
+      <h3>The brutal one-line verdict.</h3>
+      <p>
+        <span class="tag">Verdict</span>
+        Bucksepoxy.com is a <strong>single-page WordPress site</strong> with no service pages, no location pages, no blog, no schema strategy, no GBP, no citation footprint, and no AI surface area. Everything below in this dashboard exists because every one of those gaps is fixable and, more importantly, fixable in the right sequence.
+      </p>
+      <p style="margin-top:18px;">
+        <span class="tag">Honest note</span>
+        Your job post says you run <strong>epoxy flooring training classes</strong>. Bucksepoxy.com reads as an epoxy flooring <strong>service business</strong> with a quote form, not a training company. Before we move into Phase 2, I want to confirm whether this site is a service arm of the training operation, a separate brand, or whether the training sites are the ones that actually need the same treatment. The audit logic is the same either way, but the keyword set and the GBP categories change completely.
+      </p>
+    </div>
+
+    <div class="section-head reveal" style="margin-top:64px;">
+      <div class="label">SCOPE</div>
+      <h2>What's covered in this audit.</h2>
+      <p class="sub">Every category from your Phase 1 brief, mapped to what the data on bucksepoxy.com actually shows. No section was skipped because nothing was found. If something is missing, it's flagged as missing, which is itself a finding.</p>
+    </div>
+
+    <div class="findings reveal">
+      <div class="finding">
+        <div class="finding-head"><div class="finding-num">SCOPE 01</div><div class="severity high">PHASE 1</div></div>
+        <h4>Technical SEO</h4>
+        <p>Architecture, crawlability, indexing, Core Web Vitals, internal linking, schema, duplicate content across multi-location sites, canonicals, migrations.</p>
+      </div>
+      <div class="finding">
+        <div class="finding-head"><div class="finding-num">SCOPE 02</div><div class="severity high">PHASE 1</div></div>
+        <h4>On-Page SEO</h4>
+        <p>Keyword targeting and intent alignment, content gaps, title tags, meta descriptions, heading structure, programmatic SEO, conversion-side opportunities.</p>
+      </div>
+      <div class="finding">
+        <div class="finding-head"><div class="finding-num">SCOPE 03</div><div class="severity high">PHASE 1</div></div>
+        <h4>Local SEO</h4>
+        <p>GBP strategy, local link building, location page strategy, citation and NAP consistency, per-city local content.</p>
+      </div>
+      <div class="finding">
+        <div class="finding-head"><div class="finding-num">SCOPE 04</div><div class="severity high">PHASE 1</div></div>
+        <h4>Off-Page SEO</h4>
+        <p>Backlink profile audit, toxic link review, link acquisition strategy, competitor backlink gap analysis.</p>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- =============== PANEL 2: FINDINGS =============== -->
+  <section class="panel" id="findings">
+
+    <div class="section-head reveal">
+      <div class="label">02 / Findings</div>
+      <h2>Twelve specific things on bucksepoxy.com that are costing rankings right now.</h2>
+      <p class="sub">Severity is graded by impact on rankings and time-to-revenue, not by how scary it sounds. Critical means it has to be fixed in week one or the rest of the work doesn't compound.</p>
+    </div>
+
+    <div class="findings reveal">
+
+      <div class="finding">
+        <div class="finding-head"><div class="finding-num">FINDING 01 · Architecture</div><div class="severity critical">Critical</div></div>
+        <h4>Single-page site with no service or location pages.</h4>
+        <p>Everything sits on the homepage. Each service (Solid Color, Metallic, Flake, Quartz) and each city needs its own dedicated URL with intent-matched content. Without that, you cannot rank for service-level queries or local-pack queries.</p>
+        <ul>
+          <li>Build /services/solid-color-floors, /services/metallic-floors, /services/flake-floors, /services/quartz-floors</li>
+          <li>Build location pages for 9 NY cities (see Location Strategy tab)</li>
+          <li>Build /commercial, /residential, /industrial as cross-cutting service hubs</li>
+        </ul>
+      </div>
+
+      <div class="finding">
+        <div class="finding-head"><div class="finding-num">FINDING 02 · Indexing</div><div class="severity critical">Critical</div></div>
+        <h4>Zero organic keywords means thin or unindexable content.</h4>
+        <p>Ahrefs shows 0 organic keywords. The homepage word count is too low to compete and there are no supporting pages. Google has nothing to rank.</p>
+        <ul>
+          <li>Audit XML sitemap, robots.txt, and Search Console coverage report</li>
+          <li>Verify canonical, hreflang, and noindex tags across the site</li>
+          <li>Submit fresh sitemap after new pages ship</li>
+        </ul>
+      </div>
+
+      <div class="finding">
+        <div class="finding-head"><div class="finding-num">FINDING 03 · Backlinks</div><div class="severity high">High</div></div>
+        <h4>11 referring domains is below floor for local competition.</h4>
+        <p>For epoxy flooring in upstate NY, the median competitor sits between 40 and 150 referring domains. You are at 11. A toxic link sweep plus a structured acquisition campaign is non-optional.</p>
+        <ul>
+          <li>Audit current 12 backlinks for toxic anchors and spam neighborhoods</li>
+          <li>File disavow only after manual review, never via tool default</li>
+          <li>Build local citations on Yelp, BBB, Houzz, Angi, Manta, Yellow Pages, plus NY business directories</li>
+        </ul>
+      </div>
+
+      <div class="finding">
+        <div class="finding-head"><div class="finding-num">FINDING 04 · GBP</div><div class="severity critical">Critical</div></div>
+        <h4>No Google Business Profile exists.</h4>
+        <p>For a service business in 9 NY cities, this is the single biggest gap. GBP drives map-pack visibility, phone calls, and direction requests, and feeds AI Overviews with verified entity data.</p>
+        <ul>
+          <li>Verify and claim GBPs in cities where you have a physical address or service-area legitimacy</li>
+          <li>Categories, services, attributes, photos, posts twice a week, Q&A seeding, review velocity</li>
+          <li>Embed map and reviews on every location page</li>
+        </ul>
+      </div>
+
+      <div class="finding">
+        <div class="finding-head"><div class="finding-num">FINDING 05 · Schema</div><div class="severity high">High</div></div>
+        <h4>No structured data implemented.</h4>
+        <p>LocalBusiness, Service, FAQPage, AggregateRating, and BreadcrumbList schema are missing. Schema is how AI engines understand entities, which is how you get cited in AIO and ChatGPT.</p>
+        <ul>
+          <li>LocalBusiness with full NAP, areaServed, geo coordinates, openingHours</li>
+          <li>Service schema per service page</li>
+          <li>FAQPage on every page with 5 to 8 real questions</li>
+          <li>Review and AggregateRating once GBP reviews start flowing</li>
+        </ul>
+      </div>
+
+      <div class="finding">
+        <div class="finding-head"><div class="finding-num">FINDING 06 · On-Page</div><div class="severity high">High</div></div>
+        <h4>No keyword targeting on the homepage or anywhere else.</h4>
+        <p>Title tags and H1s do not align with any high-value query. The homepage targets nothing specific and gets nothing specific in return.</p>
+        <ul>
+          <li>Homepage maps to "epoxy floor coating" cluster (18,100 vol) and "epoxy garage floors" (5,400 vol)</li>
+          <li>See the Keyword Map tab for the full intent-mapped allocation</li>
+        </ul>
+      </div>
+
+      <div class="finding">
+        <div class="finding-head"><div class="finding-num">FINDING 07 · Content</div><div class="severity high">High</div></div>
+        <h4>No blog. No informational content. No AI surface area.</h4>
+        <p>Without informational queries published, you cannot get cited in AI Overviews. AI engines prefer cleanly structured FAQ-style answers from authoritative pages.</p>
+        <ul>
+          <li>Topic clusters around "how long does epoxy flooring last", "epoxy vs concrete", "can you epoxy over concrete"</li>
+          <li>One pillar per service, 5 to 8 supporting posts each</li>
+          <li>FAQ blocks at the bottom of every page</li>
+        </ul>
+      </div>
+
+      <div class="finding">
+        <div class="finding-head"><div class="finding-num">FINDING 08 · Internal Linking</div><div class="severity medium">Medium</div></div>
+        <h4>No internal link equity flow.</h4>
+        <p>With only one page there is nothing to link to. After Phase 2 builds the page tree, internal anchor maps need to be designed deliberately, not left to WordPress defaults.</p>
+        <ul>
+          <li>Hub-and-spoke linking from each service hub to supporting posts</li>
+          <li>Location pages link laterally to neighboring cities</li>
+          <li>Descriptive anchors, never "click here" or "learn more"</li>
+        </ul>
+      </div>
+
+      <div class="finding">
+        <div class="finding-head"><div class="finding-num">FINDING 09 · Conversion</div><div class="severity medium">Medium</div></div>
+        <h4>Quote form sits on homepage hero but lacks intent capture depth.</h4>
+        <p>The form asks for name, email, phone, property type. That's serviceable, but no service-type qualifier, no square footage, no timeframe, no budget tier. Lead quality suffers when you collect too little.</p>
+        <ul>
+          <li>Add service type dropdown, sqft range, timeframe, budget band</li>
+          <li>Conditional logic so it doesn't feel longer than it is</li>
+          <li>Add a per-page form on every service and location page</li>
+        </ul>
+      </div>
+
+      <div class="finding">
+        <div class="finding-head"><div class="finding-num">FINDING 10 · Duplicate Risk</div><div class="severity high">High</div></div>
+        <h4>Multi-site duplicate content is a future-proofing concern.</h4>
+        <p>Job description mentions multiple location-based websites. Without canonical strategy and unique per-site copy, sister sites will cannibalize each other.</p>
+        <ul>
+          <li>Audit all sibling sites for shared boilerplate</li>
+          <li>Decide on consolidation versus separation per market</li>
+          <li>Implement self-referencing canonicals and rel-alternate where applicable</li>
+        </ul>
+      </div>
+
+      <div class="finding">
+        <div class="finding-head"><div class="finding-num">FINDING 11 · CWV</div><div class="severity medium">Medium</div></div>
+        <h4>Core Web Vitals likely passable but needs verification.</h4>
+        <p>Hero image is heavy, lazy-load on gallery looks correct on inspection, but a real audit needs PageSpeed Insights and CrUX field data pulled and benchmarked.</p>
+        <ul>
+          <li>LCP under 2.5s target</li>
+          <li>CLS under 0.1 target</li>
+          <li>INP under 200ms target</li>
+        </ul>
+      </div>
+
+      <div class="finding">
+        <div class="finding-head"><div class="finding-num">FINDING 12 · Trust</div><div class="severity medium">Medium</div></div>
+        <h4>No social proof above the fold beyond cities listed.</h4>
+        <p>No testimonials block, no review embed, no project count, no years-in-business. Trust signals are how high-intent buyers separate you from a 1-person crew running a Squarespace.</p>
+        <ul>
+          <li>Embed GBP review feed once profile is live</li>
+          <li>Add a "Projects completed" and "Years in business" strip</li>
+          <li>Before-and-after gallery with location and date metadata</li>
+        </ul>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- =============== PANEL 3: KEYWORD MAP =============== -->
+  <section class="panel" id="keywords">
+
+    <div class="section-head reveal">
+      <div class="label">03 / Keyword Map</div>
+      <h2>69 keywords, mapped to the right page, sorted by intent and difficulty.</h2>
+      <p class="sub">The keyword list you uploaded is solid but undirected. Below is the same data, mapped to where each keyword belongs and filterable by page and intent. Filter, sort, and inspect.</p>
+    </div>
+
+    <div class="kw-summary reveal">
+      <div><div class="l">Total Keywords</div><div class="v">69<small>mapped</small></div></div>
+      <div><div class="l">Combined Volume</div><div class="v">76,200<small>/mo</small></div></div>
+      <div><div class="l">KD ≤ 10 (easy wins)</div><div class="v">30<small>kw</small></div></div>
+      <div><div class="l">KD ≥ 40 (long game)</div><div class="v">10<small>kw</small></div></div>
+    </div>
+
+    <div class="kw-controls reveal">
+      <span class="label">Filter Page:</span>
+      <button class="chip active" data-page="all">All</button>
+      <button class="chip" data-page="Homepage">Homepage</button>
+      <button class="chip" data-page="Solid Color">Solid Color</button>
+      <button class="chip" data-page="Metallic">Metallic</button>
+      <button class="chip" data-page="Flake">Flake</button>
+      <button class="chip" data-page="Quartz">Quartz / Other</button>
+    </div>
+
+    <div class="kw-controls reveal" style="margin-bottom:32px;">
+      <span class="label">Filter Intent:</span>
+      <button class="chip active" data-intent="all">All</button>
+      <button class="chip" data-intent="I">Informational</button>
+      <button class="chip" data-intent="C">Commercial</button>
+      <button class="chip" data-intent="T">Transactional</button>
+    </div>
+
+    <div class="kw-table-wrap reveal">
+      <table class="kw-table" id="kwtable">
+        <thead>
+          <tr>
+            <th data-sort="keyword">Keyword <span class="sortarr">▼</span></th>
+            <th data-sort="page">Target Page <span class="sortarr">▼</span></th>
+            <th data-sort="intent">Intent <span class="sortarr">▼</span></th>
+            <th data-sort="volume" class="sorted">Volume <span class="sortarr">▼</span></th>
+            <th data-sort="kd">Difficulty (KD) <span class="sortarr">▼</span></th>
+          </tr>
+        </thead>
+        <tbody id="kwbody"></tbody>
+      </table>
+    </div>
+
+  </section>
+
+  <!-- =============== PANEL 4: LOCATION STRATEGY =============== -->
+  <section class="panel" id="locations">
+
+    <div class="section-head reveal">
+      <div class="label">04 / Location Strategy</div>
+      <h2>Nine NY cities. Nine pages. Nine local map entries.</h2>
+      <p class="sub">Each city listed in your service location footer needs a dedicated URL, NAP-consistent listings, a verified GBP, and city-specific copy. Below is the page tree and slug structure for each market.</p>
+    </div>
+
+    <div class="loc-grid reveal">
+      <div class="loc">
+        <div class="pin"></div>
+        <h5>Utica</h5>
+        <div class="state">NEW YORK</div>
+        <div class="slug">/locations/epoxy-flooring-utica-ny</div>
+        <div class="gbp">No GBP claimed</div>
+      </div>
+      <div class="loc">
+        <div class="pin"></div>
+        <h5>Albany</h5>
+        <div class="state">NEW YORK</div>
+        <div class="slug">/locations/epoxy-flooring-albany-ny</div>
+        <div class="gbp">No GBP claimed</div>
+      </div>
+      <div class="loc">
+        <div class="pin"></div>
+        <h5>Syracuse</h5>
+        <div class="state">NEW YORK</div>
+        <div class="slug">/locations/epoxy-flooring-syracuse-ny</div>
+        <div class="gbp">No GBP claimed</div>
+      </div>
+      <div class="loc">
+        <div class="pin"></div>
+        <h5>Rome</h5>
+        <div class="state">NEW YORK</div>
+        <div class="slug">/locations/epoxy-flooring-rome-ny</div>
+        <div class="gbp">No GBP claimed</div>
+      </div>
+      <div class="loc">
+        <div class="pin"></div>
+        <h5>Cooperstown</h5>
+        <div class="state">NEW YORK</div>
+        <div class="slug">/locations/epoxy-flooring-cooperstown-ny</div>
+        <div class="gbp">No GBP claimed</div>
+      </div>
+      <div class="loc">
+        <div class="pin"></div>
+        <h5>Canastota</h5>
+        <div class="state">NEW YORK</div>
+        <div class="slug">/locations/epoxy-flooring-canastota-ny</div>
+        <div class="gbp">No GBP claimed</div>
+      </div>
+      <div class="loc">
+        <div class="pin"></div>
+        <h5>Oneida</h5>
+        <div class="state">NEW YORK</div>
+        <div class="slug">/locations/epoxy-flooring-oneida-ny</div>
+        <div class="gbp">No GBP claimed</div>
+      </div>
+      <div class="loc">
+        <div class="pin"></div>
+        <h5>Amsterdam</h5>
+        <div class="state">NEW YORK</div>
+        <div class="slug">/locations/epoxy-flooring-amsterdam-ny</div>
+        <div class="gbp">No GBP claimed</div>
+      </div>
+      <div class="loc">
+        <div class="pin"></div>
+        <h5>Schenectady</h5>
+        <div class="state">NEW YORK</div>
+        <div class="slug">/locations/epoxy-flooring-schenectady-ny</div>
+        <div class="gbp">No GBP claimed</div>
+      </div>
+    </div>
+
+    <div class="verdict reveal" style="margin-top:32px;">
+      <h3>What goes on every location page (and what doesn't).</h3>
+      <p style="margin-bottom:16px;">Each page is built once and lasts years. Cookie-cutter templates with city name swapped get demoted as doorway pages. The structure below avoids that.</p>
+      <p><span class="tag">Required</span>Unique 700 to 1,200 word body covering services, real local projects with photos, neighborhood references, drive-time map, embedded GBP, FAQ block with city-specific questions, lead form, schema markup (LocalBusiness, Service, FAQPage).</p>
+      <p><span class="tag">Forbidden</span>Boilerplate paragraphs swapped only by city, stock images, fake reviews, identical FAQ across all 9 pages. Google catches all three within weeks.</p>
+    </div>
+
+  </section>
+
+  <!-- =============== PANEL 5: COMPETITORS =============== -->
+  <section class="panel" id="competitors">
+
+    <div class="section-head reveal">
+      <div class="label">05 / Competitors</div>
+      <h2>Who actually ranks for epoxy flooring in upstate NY, and why.</h2>
+      <p class="sub">A backlink and SERP gap analysis only matters once we know who you are fighting. Below are the realistic local competitors. The national ones are out of reach at DR 0 today and that's fine, because the local pack is winnable.</p>
+    </div>
+
+    <div class="comp-grid reveal">
+      <div class="comp">
+        <h5>NATIONAL · OUT OF REACH (FOR NOW)</h5>
+        <h3>BlackRock Garage, Penntek, Granite Garage Floors, Garage Living</h3>
+        <p>These chains have 60 to 200+ referring domains and franchise networks behind them. They will dominate generic "epoxy garage flooring" SERPs nationally. Strategy is not to fight them head-on but to take local intent away from their franchise location pages by ranking your city pages above theirs in local-pack and city-modified SERPs.</p>
+      </div>
+      <div class="comp">
+        <h5>UPSTATE NY · DIRECT COMPETITION</h5>
+        <h3>Empire Industrial Coatings, Adirondack Epoxy, Concrete Craft of Albany, Rochester Concrete Coatings</h3>
+        <p>Most of these have <strong>actual GBP profiles with reviews</strong> and a handful of city-specific pages. None of them have a tight schema strategy or programmatic location pages. Their weakness is content depth on informational queries. Ours to take with a 3-month head start on AI-citable content.</p>
+      </div>
+      <div class="comp">
+        <h5>LOCAL HANDYMAN OPERATORS</h5>
+        <h3>Single-truck local installers ranking via word-of-mouth GBP</h3>
+        <p>The dozen or so small operators who own the map pack right now do so almost entirely through review velocity. Their on-site SEO is non-existent. Once Bucks Epoxy has 9 verified GBPs with review programs running, this layer drops out within 90 to 180 days.</p>
+      </div>
+      <div class="comp">
+        <h5>BIG-BOX DIY</h5>
+        <h3>Home Depot, Lowe's, Rust-Oleum content hubs</h3>
+        <p>These rank for "DIY epoxy garage floor kit" and informational queries. They do not compete for "epoxy flooring contractors near me" or city-modified service queries. Your moat is being the contractor option in those SERPs while their content drives unqualified DIY clicks.</p>
+      </div>
+    </div>
+
+    <div class="section-head reveal" style="margin-top:48px;">
+      <div class="label">GAP PLAY</div>
+      <h2>What none of them have done.</h2>
+    </div>
+
+    <div class="findings reveal">
+      <div class="finding">
+        <div class="finding-head"><div class="finding-num">GAP 01</div><div class="severity medium">Opportunity</div></div>
+        <h4>Comparison content with proper schema.</h4>
+        <p>"Epoxy vs polyurea", "flake vs metallic", "epoxy flooring cost calculator" - these have real volume and almost nobody in upstate NY ranks for them.</p>
+      </div>
+      <div class="finding">
+        <div class="finding-head"><div class="finding-num">GAP 02</div><div class="severity medium">Opportunity</div></div>
+        <h4>Square-foot cost calculator as a working tool.</h4>
+        <p>"epoxy floor cost per square foot" (320 vol, KD 6) plus the broader cost cluster is a high-converting interactive tool nobody local has built.</p>
+      </div>
+      <div class="finding">
+        <div class="finding-head"><div class="finding-num">GAP 03</div><div class="severity medium">Opportunity</div></div>
+        <h4>Photo-first portfolio with location and date metadata.</h4>
+        <p>Local installers post photos but they are generic and metadata-free. A portfolio with city tags, dates, sqft, and finish type ranks for image search and feeds AI engines.</p>
+      </div>
+      <div class="finding">
+        <div class="finding-head"><div class="finding-num">GAP 04</div><div class="severity medium">Opportunity</div></div>
+        <h4>FAQ-rich content that AI engines actually cite.</h4>
+        <p>Every competitor blog reads like marketing copy. Direct, structured Q&A format is what AIO and ChatGPT prefer. Genuine moat over 12 months.</p>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- =============== PANEL 6: STRATEGY =============== -->
+  <section class="panel" id="strategy">
+
+    <div class="section-head reveal">
+      <div class="label">06 / Execution Plan</div>
+      <h2>From Phase 1 audit to a working SEO engine in 90 days.</h2>
+      <p class="sub">No vague monthly retainers. Each phase has a fixed deliverable, a measurable output, and a hand-off into the next.</p>
+    </div>
+
+    <div class="process reveal">
+      <div class="phase">
+        <div class="pnum">01</div>
+        <div class="pname">Weeks 1–2 · $600 fixed</div>
+        <h4>Forensic audit and strategy doc.</h4>
+        <ul>
+          <li>Technical, on-page, local, off-page audit</li>
+          <li>Keyword map (already built, see tab 03)</li>
+          <li>Location strategy (see tab 04)</li>
+          <li>Competitor gap map (see tab 05)</li>
+          <li>90-day execution plan with named deliverables per week</li>
+        </ul>
+      </div>
+      <div class="phase">
+        <div class="pnum">02</div>
+        <div class="pname">Weeks 3–6 · Phase 2 begins</div>
+        <h4>Foundation rebuild.</h4>
+        <ul>
+          <li>Service page builds (4 pillars)</li>
+          <li>Location page system (9 cities, schema-ready)</li>
+          <li>Schema deployment across the site</li>
+          <li>GBP claim, verification, optimization</li>
+          <li>Search Console + GA4 + Bing setup audit</li>
+        </ul>
+      </div>
+      <div class="phase">
+        <div class="pnum">03</div>
+        <div class="pname">Weeks 7–10</div>
+        <h4>Content and citations.</h4>
+        <ul>
+          <li>Blog topic cluster launch (12 posts)</li>
+          <li>FAQ blocks across every page</li>
+          <li>Citation building across Yelp, BBB, Houzz, Angi, regional dirs</li>
+          <li>Link prospecting: local press, industry blogs, supplier sites</li>
+          <li>Review velocity program live on GBP</li>
+        </ul>
+      </div>
+      <div class="phase">
+        <div class="pnum">04</div>
+        <div class="pname">Weeks 11–12 and beyond</div>
+        <h4>Measure, expand, scale.</h4>
+        <ul>
+          <li>Monthly ranking and traffic reports</li>
+          <li>AI citation tracking (AIO, ChatGPT, Gemini, Perplexity, Copilot)</li>
+          <li>Content velocity ramp to 8 posts/month</li>
+          <li>Apply same system to sister training sites if applicable</li>
+          <li>Quarterly competitor gap re-runs</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="honest reveal">
+      <div class="l">HONEST NOTE</div>
+      <h4>Time to first real ranking movement.</h4>
+      <p>A site with Authority Score 0 does not rank in week 4. Realistic timelines: GBP map-pack visibility within 30 to 60 days of verification, long-tail local rankings within 60 to 90 days, service-level rankings in 90 to 180 days, competitive head terms in 9 to 12 months. Any SEO who promises faster is selling you a lie or a black-hat shortcut that costs more later.</p>
+    </div>
+
+    <div class="section-head reveal" style="margin-top:48px;">
+      <div class="label">TOOLS</div>
+      <h2>What I use day to day.</h2>
+    </div>
+
+    <div class="tools reveal">
+      <div class="tool">Ahrefs</div>
+      <div class="tool">Semrush</div>
+      <div class="tool">Screaming Frog</div>
+      <div class="tool">Google Search Console</div>
+      <div class="tool">GA4</div>
+      <div class="tool">Looker Studio</div>
+      <div class="tool">SurferSEO</div>
+      <div class="tool">Clearscope</div>
+      <div class="tool">Sitebulb</div>
+      <div class="tool">Local Falcon</div>
+      <div class="tool">BrightLocal</div>
+      <div class="tool">PageSpeed Insights / CrUX</div>
+      <div class="tool">Schema.org / Google Rich Results Test</div>
+      <div class="tool">Ahrefs Brand Radar (AI citation tracking)</div>
+    </div>
+
+  </section>
+
+  <!-- =============== PANEL 7: WHERE AGENCIES FAIL =============== -->
+  <section class="panel" id="wrong">
+
+    <div class="section-head reveal">
+      <div class="label">07 / Where Agencies Fail</div>
+      <h2>The honest answer to your "what do most agencies do wrong" question.</h2>
+      <p class="sub">Not a sales pitch. These are the actual patterns I have seen agencies follow that cost their clients money. You said you ran audits and found sloppy execution and lack of strategy. Below is what that usually looks like under the hood.</p>
+    </div>
+
+    <div class="wrong reveal">
+      <div class="wrong-card">
+        <div class="x">×</div>
+        <h4>They sell hours, not outcomes.</h4>
+        <p>A monthly retainer that lists "5 backlinks, 3 blog posts, 2 GBP posts" is a hours-billing plan dressed up as strategy. Real SEO is allocated by what moves the ranking needle this month, which changes month to month.</p>
+      </div>
+      <div class="wrong-card">
+        <div class="x">×</div>
+        <h4>Outsourced content from anonymous writers.</h4>
+        <p>If the agency can't name the writer who is producing your topic clusters, the content is being written by the cheapest available freelancer or AI with no domain knowledge. AI Overviews catch it instantly.</p>
+      </div>
+      <div class="wrong-card">
+        <div class="x">×</div>
+        <h4>Generic monthly reports with no strategic read.</h4>
+        <p>A 20-page PDF of GSC screenshots is data dumping, not reporting. A real report tells you what changed, why, and what the next 30 days look like in two pages.</p>
+      </div>
+      <div class="wrong-card">
+        <div class="x">×</div>
+        <h4>Junior staff on senior accounts.</h4>
+        <p>The pitch comes from a strategist. The actual work goes to a 6-month-into-the-job analyst. You discover this when your audit reveals canonical errors and missed schema, which is what happened here.</p>
+      </div>
+      <div class="wrong-card">
+        <div class="x">×</div>
+        <h4>Programmatic location pages with rotted boilerplate.</h4>
+        <p>50 city pages with the same 600 words and city name swapped. Google penalizes these as doorway pages within 6 months. Done right (unique copy, real photos, local proof), location pages are the highest-ROI asset in local SEO. Done wrong, they destroy domain trust.</p>
+      </div>
+      <div class="wrong-card">
+        <div class="x">×</div>
+        <h4>Backlink building disconnected from content.</h4>
+        <p>"5 links a month from DR 30+ sites" is meaningless without knowing which target page is getting the equity and why. Real link building targets the pages that need authority to break top 10, not whatever URL is convenient.</p>
+      </div>
+      <div class="wrong-card">
+        <div class="x">×</div>
+        <h4>Ignoring AI Overviews and AEO entirely.</h4>
+        <p>Most agencies in 2026 still treat SEO as a Google-only game. The query landscape has split into traditional SERPs, AI Overviews, and chatbot citations. Optimizing for one and ignoring the others is leaving 30 to 50% of visibility on the table.</p>
+      </div>
+      <div class="wrong-card">
+        <div class="x">×</div>
+        <h4>No conversion logic, only traffic.</h4>
+        <p>Rankings go up, calls don't. Why? Because the agency treats traffic as the goal. Real SEO maps queries to revenue, not to impressions.</p>
+      </div>
+      <div class="wrong-card">
+        <div class="x">×</div>
+        <h4>Locking clients in without a real handoff plan.</h4>
+        <p>If a client leaves and can't take their content briefs, keyword sheets, GBP access, and citation logs with them, the agency was protecting the revenue, not the client. Everything I build is yours from day one, in docs you own.</p>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- =============== PANEL 8: PROOF =============== -->
+  <section class="panel" id="proof">
+
+    <div class="section-head reveal">
+      <div class="label">08 / Proof of Work</div>
+      <h2>Local and multi-location SEO results from actual client work.</h2>
+      <p class="sub">No epoxy flooring client on the books, so I'm not going to fake one. The mechanics of local seller-intent SEO transfer directly from the work below. Every link is verifiable.</p>
+    </div>
+
+    <div class="proof-grid reveal">
+
+      <div class="proof-card">
+        <h6>MULTI-LOCATION · TEXAS</h6>
+        <h3>Faith Behavioral Health</h3>
+        <div class="num">+90.8%</div>
+        <p>3 GBPs across McKinney, Frisco, Plano. McKinney profile pulled 17,818 views (+90.8% YoY) and 6,118 search appearances (+139.2% YoY). Top non-branded "psychiatrist" drove 2,968 of those.</p>
+        <span class="link">faithbehavioralhealth.com</span>
+        <span class="link">share.google/EDeHXKdzrzBg2DdRT</span>
+        <span class="link">docs.google.com/spreadsheets/d/1rizGIYPUvVc3jijWMo6IzLfRbgTz5bQvwryKCXFvxDg/edit</span>
+      </div>
+
+      <div class="proof-card">
+        <h6>MULTI-LOCATION · NEW YORK</h6>
+        <h3>Atlantic Cardiovascular</h3>
+        <div class="num">+869.2%</div>
+        <p>5-location NYC cardiology. Brooklyn GBP: 10,412 views (+212.8%), 4,608 unique searches (+291.5%), phone calls up 869.2%. Parent site went from 3.17K organic clicks (2024) to 14.2K YTD 2025. 4.5x lift.</p>
+        <span class="link">atlanticcardiovascular.com</span>
+      </div>
+
+      <div class="proof-card">
+        <h6>AEO / GEO · NEW YORK</h6>
+        <h3>iRCM Medical Billing</h3>
+        <div class="num">843</div>
+        <p>Google AI Overview citations across 79 pages. Search "best medical billing company in New York" on Google or ChatGPT, iRCM and HCMS surface. Both are my work.</p>
+        <span class="link">ircm.com / hcmsus.com</span>
+        <span class="link">docs.google.com/spreadsheets/d/1mG9brOy36oHVzCf8Ts6pdHzhgeE_CncMx28PgqWl52c/edit</span>
+      </div>
+
+      <div class="proof-card">
+        <h6>ENTERPRISE AEO · CURRENT</h6>
+        <h3>Intuit Tax Pro</h3>
+        <div class="num">24.1%</div>
+        <p>Currently consulting on AEO. Tracking 685,071 structured data points across 9 AI platforms. ProConnect hit 24.1% share of voice on tax-pro support queries (+11.1pp). All 3 Intuit brands grew while Drake declined.</p>
+        <span class="link">QuickBooks · TurboTax · ProConnect · Lacerte · ProSeries</span>
+      </div>
+
+      <div class="proof-card">
+        <h6>LOCAL · MULTI-CITY</h6>
+        <h3>Excel Psychiatry, PB Psychiatric, Revenuees</h3>
+        <div class="num">523</div>
+        <p>Combined AI Overview citations across 3 smaller healthcare clients I run end-to-end. Proves the system scales down to small DR sites, not just enterprise. GEO results PDF: drive.google.com/file/d/1jwAYvcrBgEAesXJw2dP2d21650kn2Grg/view</p>
+        <span class="link">excel-psychiatry.com · pbpsychiatricservices.com · revenuees.com</span>
+      </div>
+
+      <div class="proof-card">
+        <h6>B2B SAAS · ORGANIC</h6>
+        <h3>WinPure</h3>
+        <div class="num">+239%</div>
+        <p>Organic traffic went from 8,668 to 29,420 monthly visits. Mention to show the system isn't local-only - the same on-page, content cluster, and entity work scales horizontally.</p>
+        <span class="link">winpure.com</span>
+        <span class="link">docs.google.com/spreadsheets/d/13K-XRvVjkeT0JGnVnbRfC5dmWq4Zq4W3CdiZDLnWK2g/edit</span>
+      </div>
+
+    </div>
+
+    <div class="honest reveal" style="margin-top:48px;">
+      <div class="l">REAL-WORLD VALIDATION YOU CAN RUN RIGHT NOW</div>
+      <h4>Three searches. Thirty seconds.</h4>
+      <p>
+        → Type <strong>"best medical billing company in New York"</strong> in Google or ChatGPT. iRCM and HCMS show up. Both mine.<br><br>
+        → Type <strong>"best psychiatrist for mental health in McKinney"</strong>. Faith Behavioral Health shows up. Mine.<br><br>
+        → Type <strong>"best AI keynote speaker in San Diego"</strong>. Alex Goryachev shows up. Mine.
+      </p>
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div>
+      <div class="sig">Faisal Khan</div>
+      <div class="role">SEO · AEO · GEO · LOCAL · MULTI-LOCATION</div>
+    </div>
+    <button class="cta">Book the Phase 1 audit →</button>
+  </div>
+
+</div>
+
+<script>
+  // ===== KEYWORD DATA (extracted from the uploaded analysis sheet) =====
+  const KW = [
+    // Homepage
+    {kw:'epoxy floor coating', page:'Homepage', intent:'I', volume:18100, kd:38},
+    {kw:'epoxy flooring near me', page:'Homepage', intent:'T', volume:9900, kd:30},
+    {kw:'commercial epoxy flooring', page:'Homepage', intent:'C', volume:3600, kd:50},
+    {kw:'epoxy floor installation', page:'Homepage', intent:'I', volume:2900, kd:46},
+    {kw:'epoxy flooring contractors', page:'Homepage', intent:'C', volume:2400, kd:41},
+    {kw:'epoxy floor cost', page:'Homepage', intent:'C', volume:1900, kd:12},
+    {kw:'residential epoxy flooring', page:'Homepage', intent:'I', volume:1900, kd:20},
+    {kw:'industrial epoxy flooring', page:'Homepage', intent:'I', volume:1600, kd:35},
+    {kw:'epoxy floor company', page:'Homepage', intent:'I', volume:480, kd:58},
+    {kw:'types of epoxy floors', page:'Homepage', intent:'I', volume:170, kd:0},
+    {kw:'epoxy coating services', page:'Homepage', intent:'C', volume:140, kd:48},
+    {kw:'epoxy flooring benefits', page:'Homepage', intent:'I', volume:140, kd:21},
+    {kw:'epoxy floor durability', page:'Homepage', intent:'I', volume:110, kd:8},
+    {kw:'professional epoxy flooring', page:'Homepage', intent:'C', volume:90, kd:19},
+    {kw:'best epoxy flooring', page:'Homepage', intent:'C', volume:70, kd:10},
+    {kw:'epoxy flooring maintenance', page:'Homepage', intent:'I', volume:30, kd:10},
+    {kw:'how much epoxy flooring cost', page:'Homepage', intent:'I', volume:20, kd:null},
+    {kw:'epoxy garage floors', page:'Homepage', intent:'I', volume:5400, kd:31},
+    // Solid Color
+    {kw:'Solid Color epoxy Floor', page:'Solid Color', intent:'C', volume:320, kd:4},
+    {kw:'Solid Color Flooring', page:'Solid Color', intent:'C', volume:30, kd:3},
+    {kw:'smooth epoxy finish', page:'Solid Color', intent:'I', volume:20, kd:null},
+    {kw:'professional epoxy coating', page:'Solid Color', intent:'C', volume:10, kd:null},
+    // Metallic
+    {kw:'metallic epoxy floor', page:'Metallic', intent:'I', volume:2900, kd:13},
+    {kw:'embed metal plate in floor', page:'Metallic', intent:'I', volume:1900, kd:5},
+    {kw:'metal shed with floor', page:'Metallic', intent:'C', volume:1300, kd:33},
+    {kw:'metallic epoxy garage floor', page:'Metallic', intent:'I', volume:1000, kd:12},
+    {kw:'metallic epoxy resin floor', page:'Metallic', intent:'I', volume:880, kd:6},
+    {kw:'epoxy metallic floor', page:'Metallic', intent:'I', volume:720, kd:17},
+    {kw:'metal flooring', page:'Metallic', intent:'I', volume:720, kd:1},
+    {kw:'metallic epoxy flooring', page:'Metallic', intent:'I', volume:720, kd:16},
+    {kw:'metal floor epoxy', page:'Metallic', intent:'I', volume:720, kd:9},
+    {kw:'metallic epoxy floor kit', page:'Metallic', intent:'C', volume:590, kd:9},
+    {kw:'metallic epoxy floors', page:'Metallic', intent:'I', volume:590, kd:5},
+    {kw:'metallic flooring', page:'Metallic', intent:'I', volume:480, kd:6},
+    {kw:'heavy duty metal shed with floor', page:'Metallic', intent:'C', volume:390, kd:28},
+    {kw:'floor for metal shed', page:'Metallic', intent:'I', volume:320, kd:14},
+    {kw:'black metallic epoxy floor', page:'Metallic', intent:'I', volume:260, kd:2},
+    {kw:'white metallic epoxy floor', page:'Metallic', intent:'I', volume:260, kd:3},
+    // Flake
+    {kw:'epoxy floor flakes', page:'Flake', intent:'C', volume:1300, kd:2},
+    {kw:'epoxy flake floor', page:'Flake', intent:'C', volume:1000, kd:2},
+    {kw:'epoxy flake flooring', page:'Flake', intent:'C', volume:1000, kd:10},
+    {kw:'flake epoxy floor', page:'Flake', intent:'C', volume:720, kd:20},
+    {kw:'epoxy flake floors', page:'Flake', intent:'C', volume:590, kd:2},
+    {kw:'epoxy flake garage floor', page:'Flake', intent:'C', volume:590, kd:9},
+    {kw:'epoxy floor paint flakes', page:'Flake', intent:'C', volume:590, kd:6},
+    {kw:'epoxy floor coating flakes', page:'Flake', intent:'C', volume:320, kd:5},
+    {kw:'epoxy floor coating with flakes', page:'Flake', intent:'C', volume:320, kd:0},
+    {kw:'epoxy floor flake', page:'Flake', intent:'C', volume:320, kd:1},
+    {kw:'flake epoxy flooring', page:'Flake', intent:'C', volume:320, kd:12},
+    {kw:'garage floor paint with flakes', page:'Flake', intent:'I', volume:320, kd:26},
+    {kw:'epoxy flooring with flakes', page:'Flake', intent:'C', volume:260, kd:18},
+    {kw:'flake epoxy floors', page:'Flake', intent:'C', volume:260, kd:1},
+    {kw:'flake garage floor coating', page:'Flake', intent:'C', volume:260, kd:11},
+    {kw:'flakes for epoxy floor', page:'Flake', intent:'C', volume:260, kd:0},
+    {kw:'epoxy flakes for garage floors', page:'Flake', intent:'C', volume:210, kd:5},
+    {kw:'epoxy quartz flooring', page:'Flake', intent:'I', volume:390, kd:9},
+    {kw:'quartz epoxy floor', page:'Flake', intent:'I', volume:390, kd:10},
+    {kw:'quartz epoxy floor coating', page:'Flake', intent:'C', volume:260, kd:0},
+    {kw:'quartz epoxy flooring', page:'Flake', intent:'C', volume:170, kd:10},
+    {kw:'decorative quartz epoxy flooring', page:'Flake', intent:'C', volume:70, kd:0},
+    {kw:'epoxy quartz sand floor coating', page:'Flake', intent:'I', volume:70, kd:12},
+    {kw:'epoxy quartz floor', page:'Flake', intent:'I', volume:50, kd:10},
+    {kw:'quartz epoxy floors', page:'Flake', intent:'I', volume:50, kd:0},
+    // Quartz / Other
+    {kw:'commercial kitchen epoxy flooring', page:'Quartz', intent:'C', volume:480, kd:12},
+    {kw:'epoxy floor cost per square foot', page:'Quartz', intent:'I', volume:320, kd:6},
+    {kw:'how long does epoxy flooring last', page:'Quartz', intent:'I', volume:140, kd:0},
+    {kw:'can you epoxy over concrete', page:'Quartz', intent:'I', volume:20, kd:null},
+    {kw:'epoxy flooring vs concrete', page:'Quartz', intent:'I', volume:10, kd:null},
+  ];
+
+  // RENDER KEYWORD TABLE
+  let curPage = 'all';
+  let curIntent = 'all';
+  let curSort = 'volume';
+  let curDir = 'desc';
+
+  function kdBucket(kd) {
+    if (kd == null) return {cls: 'med', label: '—'};
+    if (kd <= 10) return {cls: 'easy', label: kd};
+    if (kd <= 30) return {cls: 'med', label: kd};
+    return {cls: 'hard', label: kd};
+  }
+
+  function renderTable() {
+    let rows = KW.filter(r => {
+      if (curPage !== 'all' && r.page !== curPage) return false;
+      if (curIntent !== 'all' && r.intent !== curIntent) return false;
+      return true;
+    });
+    rows.sort((a,b) => {
+      let va = a[curSort], vb = b[curSort];
+      if (va === null || va === undefined) va = -1;
+      if (vb === null || vb === undefined) vb = -1;
+      if (typeof va === 'string') return curDir === 'asc' ? va.localeCompare(vb) : vb.localeCompare(va);
+      return curDir === 'asc' ? va - vb : vb - va;
+    });
+
+    const tbody = document.getElementById('kwbody');
+    if (rows.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:40px;color:var(--ink-3);font-family:JetBrains Mono,monospace;font-size:12px;letter-spacing:.1em;">NO KEYWORDS MATCH THIS FILTER</td></tr>';
+      return;
+    }
+    tbody.innerHTML = rows.map(r => {
+      const k = kdBucket(r.kd);
+      const w = r.kd == null ? 0 : Math.min(r.kd, 100);
+      const intentLabel = r.intent === 'I' ? 'Info' : r.intent === 'C' ? 'Comm' : r.intent === 'T' ? 'Trans' : '—';
+      return `<tr>
+        <td class="kw">${r.kw}</td>
+        <td class="mono dim">${r.page}</td>
+        <td><span class="intent-pill intent-${r.intent || 'N'}">${intentLabel}</span></td>
+        <td class="vol-cell"><span class="num">${r.volume.toLocaleString()}</span></td>
+        <td><span class="kd-bar ${k.cls}"><span class="b"><span class="f" style="width:${w}%"></span></span><span class="mono">${k.label}</span></span></td>
+      </tr>`;
+    }).join('');
+
+    // Update sort indicators
+    document.querySelectorAll('#kwtable th').forEach(th => {
+      th.classList.toggle('sorted', th.dataset.sort === curSort);
+      const a = th.querySelector('.sortarr');
+      if (a) a.textContent = th.dataset.sort === curSort ? (curDir === 'desc' ? '▼' : '▲') : '▼';
+    });
+  }
+
+  document.querySelectorAll('[data-page]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-page]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      curPage = btn.dataset.page;
+      renderTable();
+    });
+  });
+  document.querySelectorAll('[data-intent]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-intent]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      curIntent = btn.dataset.intent;
+      renderTable();
+    });
+  });
+  document.querySelectorAll('#kwtable th').forEach(th => {
+    th.addEventListener('click', () => {
+      const k = th.dataset.sort;
+      if (curSort === k) curDir = curDir === 'desc' ? 'asc' : 'desc';
+      else { curSort = k; curDir = 'desc'; }
+      renderTable();
+    });
+  });
+
+  renderTable();
+
+  // TAB SWITCHING
+  document.querySelectorAll('.tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById(tab.dataset.tab).classList.add('active');
+      // Re-trigger reveal
+      document.querySelectorAll(`#${tab.dataset.tab} .reveal`).forEach((el, i) => {
+        el.classList.remove('in');
+        setTimeout(() => el.classList.add('in'), 50 + i * 60);
+      });
+      window.scrollTo({ top: document.querySelector('.tabnav').offsetTop - 20, behavior: 'smooth' });
+    });
+  });
+
+  // SCROLL REVEAL
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
